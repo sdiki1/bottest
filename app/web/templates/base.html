@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ title or "HR Quiz Admin" }}</title>
+  <link rel="stylesheet" href="{{ url_for('static', path='/styles.css') }}" />
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <h1>HR Quiz Admin</h1>
+      <nav>
+        <a href="/results">Результаты</a>
+        <a href="/questions">Вопросы</a>
+        <a href="/results.csv">CSV</a>
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Управление вопросами</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Позиция</th>
+        <th>Вопрос</th>
+        <th>Активен</th>
+        <th>Действия</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for question in questions %}
+      <tr>
+        <td>{{ question.position }}</td>
+        <td>{{ question.text }}</td>
+        <td>{% if question.is_active %}Да{% else %}Нет{% endif %}</td>
+        <td><a href="/questions/{{ question.id }}/edit">Редактировать</a></td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4">Вопросов нет.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

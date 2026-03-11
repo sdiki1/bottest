@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Рейтинг участников</h2>
+  <p class="muted">Обновлено: {{ generated_at }}</p>
+  {% if winner %}
+    <div class="winner">
+      <strong>Победитель на текущий момент:</strong>
+      <span>{{ winner.username }} — {{ winner.attempt.score }}/{{ winner.attempt.total_questions }}</span>
+      <span>({{ winner.percent }}%), время: {{ winner.attempt.duration_seconds or "-" }} сек</span>
+    </div>
+  {% endif %}
+
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Участник</th>
+        <th>Telegram ID</th>
+        <th>Баллы</th>
+        <th>%</th>
+        <th>Время (сек)</th>
+        <th>Завершено</th>
+        <th>Детали</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.rank }}</td>
+        <td>{{ row.username }}</td>
+        <td>{{ row.telegram_id }}</td>
+        <td>{{ row.attempt.score }}/{{ row.attempt.total_questions }}</td>
+        <td>{{ row.percent }}</td>
+        <td>{{ row.attempt.duration_seconds or '-' }}</td>
+        <td>{{ row.attempt.completed_at or '-' }}</td>
+        <td><a href="/attempts/{{ row.attempt.id }}">Открыть</a></td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="8">Пока нет завершённых попыток.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

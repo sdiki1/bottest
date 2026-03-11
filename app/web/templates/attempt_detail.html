@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Попытка #{{ attempt.id }}</h2>
+  <p><strong>Участник:</strong> {{ attempt.user.username or attempt.user.first_name or attempt.user.telegram_id }}</p>
+  <p><strong>Результат:</strong> {{ attempt.score }}/{{ attempt.total_questions }} ({{ attempt.percent }}%)</p>
+  <p><strong>Время:</strong> {{ attempt.duration_seconds or '-' }} сек</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>№</th>
+        <th>Вопрос</th>
+        <th>Выбранный ответ</th>
+        <th>Верно</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for answer in answers %}
+      <tr>
+        <td>{{ answer.question.position if answer.question else '-' }}</td>
+        <td>{{ answer.question.text if answer.question else '-' }}</td>
+        <td>{{ answer.selected_option.text if answer.selected_option else '-' }}</td>
+        <td>{% if answer.is_correct %}Да{% else %}Нет{% endif %}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="4">Нет данных по ответам.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

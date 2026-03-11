@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="card">
+  <h2>Редактирование вопроса #{{ question.position }}</h2>
+
+  {% if error %}
+  <div class="error">{{ error }}</div>
+  {% endif %}
+
+  <form method="post" class="form-grid">
+    <label>
+      Вопрос
+      <textarea name="text" rows="5" required>{{ question.text }}</textarea>
+    </label>
+
+    <label class="inline-label">
+      <input type="checkbox" name="is_active" {% if question.is_active %}checked{% endif %} />
+      Активный вопрос
+    </label>
+
+    <h3>Варианты ответа</h3>
+    {% for option in options %}
+      <div class="option-row">
+        <label>
+          Вариант {{ option.position }}
+          <input type="text" name="option_{{ loop.index }}" value="{{ option.text }}" required />
+        </label>
+        <label class="inline-label">
+          <input type="checkbox" name="correct_{{ loop.index }}" {% if option.is_correct %}checked{% endif %} />
+          Правильный
+        </label>
+      </div>
+    {% endfor %}
+
+    <div class="actions">
+      <button type="submit">Сохранить</button>
+      <a href="/questions">Назад</a>
+    </div>
+  </form>
+</section>
+{% endblock %}
